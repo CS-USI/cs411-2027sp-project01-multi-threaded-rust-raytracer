@@ -27,7 +27,7 @@ Turn the sequential renderer into a deterministic multi-threaded Rust applicatio
 
 Document the sequential reference.
 
-- Use the supplied sequential renderer as the correctness baseline. Run it through the completed benchmark and record its image hash and elapsed time.
+- Use the included sequential renderer as the correctness baseline. Run it through the completed benchmark and record its image hash and elapsed time.
 - In `Project1_Report.md` or PDF, draw a row-ownership diagram for an image of 17 rows on four workers. Show nonoverlapping bands, including the uneven final band.
 - Explain why the scene is immutable and why each worker should return a private RGB byte buffer.
 
@@ -36,7 +36,7 @@ Document the sequential reference.
 Implement a bounded worker design.
 
 - Share the immutable `Scene` through `Arc`; clone the `Arc` for each worker.
-- Complete `worker::render_rows` for the half-open interval `[start_row, end_row)` using the supplied `pixel` function. Give each worker its own output vector, with no frame-buffer mutex.
+- Complete `worker::render_rows` for the half-open interval `[start_row, end_row)` using the included `pixel` function. Give each worker its own output vector, with no frame-buffer mutex.
 - In `render_parallel`, divide all rows into bounded, nonoverlapping bands; spawn at most the requested worker count; join workers and assemble their returned bytes in top-to-bottom row order.
 - Support 1, 2, 4, and 8 workers, including an image with fewer rows than workers.
 
